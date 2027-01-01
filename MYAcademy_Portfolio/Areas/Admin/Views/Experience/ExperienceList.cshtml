@@ -1,0 +1,128 @@
+﻿@model List<MYAcademy_Portfolio.Entities.Experience>
+@{
+    ViewData["Title"] = "Deneyim Listesi";
+    Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
+}
+
+@section Styles {
+    <style>
+        .table-card {
+            background: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-subtle);
+            overflow: hidden;
+        }
+        .table-card-header {
+            padding: 20px 26px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+        .btn-accent {
+            background: var(--primary-accent);
+            border: 1px solid var(--primary-accent);
+            color: #fff;
+            border-radius: 12px;
+            font-weight: 600;
+            padding: 8px 18px;
+        }
+        .btn-accent:hover { background: var(--primary-accent-hover); color: #fff; }
+        .badge-active {
+            background: #E8F7EE;
+            color: #1E7E48;
+            font-weight: 600;
+            padding: 5px 10px;
+            border-radius: 8px;
+            font-size: 0.78rem;
+        }
+        .badge-passive {
+            background: #FDECEC;
+            color: #B42318;
+            font-weight: 600;
+            padding: 5px 10px;
+            border-radius: 8px;
+            font-size: 0.78rem;
+        }
+    </style>
+}
+
+<div class="table-card">
+    <div class="table-card-header">
+        <div>
+            <h5 class="mb-0 fw-bold">Deneyimler</h5>
+            <small class="text-secondary">Toplam @Model.Count deneyim listeleniyor.</small>
+        </div>
+        <a asp-area="Admin" asp-controller="Experience" asp-action="CreateExperience" class="btn btn-accent">
+            <i class="bi bi-plus-lg me-1"></i> Yeni Deneyim
+        </a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th class="ps-4" style="width: 70px;">#</th>
+                    <th>Başlık / Kurum</th>
+                    <th>Alt Başlık</th>
+                    <th>Tarih</th>
+                    <th>Durum</th>
+                    <th class="text-end pe-4" style="width: 280px;">İşlemler</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Count == 0)
+                {
+                    <tr>
+                        <td colspan="6" class="text-center text-secondary py-5">
+                            Henüz deneyim kaydı eklenmemiş.
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="ps-4 fw-semibold">@item.ExperienceId</td>
+                            <td>
+                                <div class="fw-semibold">@item.Title</div>
+                                <small class="text-secondary">@item.CompanyName</small>
+                            </td>
+                            <td>@item.SideTitle</td>
+                            <td>@item.Duration</td>
+                            <td>
+                                @if (item.IsActive)
+                                {
+                                    <span class="badge-active">Aktif</span>
+                                }
+                                else
+                                {
+                                    <span class="badge-passive">Pasif</span>
+                                }
+                            </td>
+                            <td class="text-end pe-4">
+                                <a asp-area="Admin" asp-controller="Experience" asp-action="ToggleStatus" asp-route-id="@item.ExperienceId"
+                                   class="btn btn-sm btn-outline-secondary rounded-3 me-1">
+                                    @(item.IsActive ? "Pasife Al" : "Aktif Yap")
+                                </a>
+                                <a asp-area="Admin" asp-controller="Experience" asp-action="UpdateExperience" asp-route-id="@item.ExperienceId"
+                                   class="btn btn-sm btn-outline-primary rounded-3 me-1">
+                                    <i class="bi bi-pencil"></i> Güncelle
+                                </a>
+                                <a asp-area="Admin" asp-controller="Experience" asp-action="DeleteExperience" asp-route-id="@item.ExperienceId"
+                                   class="btn btn-sm btn-outline-danger rounded-3"
+                                   onclick="return confirm('Bu deneyimi silmek istediğinize emin misiniz?');">
+                                    <i class="bi bi-trash"></i> Sil
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

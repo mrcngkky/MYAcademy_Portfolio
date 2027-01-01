@@ -1,0 +1,215 @@
+﻿@model List<MYAcademy_Portfolio.Entities.Message>
+@{
+    ViewData["Title"] = "Mesajlar"; // [GÜNCELLENDİ] Referans ekran başlığıyla eşleştirildi
+    Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
+
+    string? search = ViewBag.Search; // [EKLENDİ]
+    string? status = ViewBag.Status; // [EKLENDİ]
+    string sort = ViewBag.Sort ?? "newest"; // [EKLENDİ]
+    int totalCount = (int)(ViewBag.TotalCount ?? Model.Count); // [EKLENDİ]
+    int unreadCount = (int)(ViewBag.UnreadCount ?? 0); // [EKLENDİ]
+}
+
+@Html.AntiForgeryToken() <!-- [CASE 01] AJAX MarkAsRead isteği için token -->
+
+<!-- ===== Sayaçlar ===== -->
+<div class="row g-3 mb-3">
+    <div class="col-sm-6 col-lg-3">
+        <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-body d-flex align-items-center gap-3">
+                <div class="rounded-3 bg-primary-subtle text-primary d-flex align-items-center justify-content-center" style="width:44px;height:44px;">
+                    <i class="bi bi-envelope fs-5"></i>
+                </div>
+                <div>
+                    <div class="text-secondary small">Toplam Mesaj</div>
+                    <div class="fs-4 fw-bold">@totalCount</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-body d-flex align-items-center gap-3">
+                <div class="rounded-3 bg-danger-subtle text-danger d-flex align-items-center justify-content-center" style="width:44px;height:44px;">
+                    <i class="bi bi-envelope-exclamation fs-5"></i>
+                </div>
+                <div>
+                    <div class="text-secondary small">Okunmamış</div>
+                    <div class="fs-4 fw-bold" id="unreadCount">@unreadCount</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== Arama / Filtre / Sıralama ===== -->
+<form asp-action="MessageList" method="get" class="d-flex flex-wrap gap-2 mb-3">
+    <input type="text" name="search" value="@search" class="form-control" placeholder="Gönderen, e-posta veya konu ara..." style="max-width: 300px;" />
+
+    <select name="status" class="form-select" style="max-width: 170px;" onchange="this.form.submit()">
+        <option value="" selected="@(string.IsNullOrEmpty(status))">Tüm mesajlar</option>
+        <option value="unread" selected="@(status == "unread")">Okunmamışlar</option>
+        <option value="read" selected="@(status == "read")">Okunmuşlar</option>
+    </select>
+
+    <select name="sort" class="form-select" style="max-width: 170px;" onchange="this.form.submit()">
+        <option value="newest" selected="@(sort == "newest")">En yeni önce</option>
+        <option value="oldest" selected="@(sort == "oldest")">En eski önce</option>
+    </select>
+
+    <button type="submit" class="btn btn-outline-primary"><i class="bi bi-search"></i></button>
+
+    @if (!string.IsNullOrEmpty(search) || !string.IsNullOrEmpty(status) || sort != "newest")
+    {
+        <a asp-action="MessageList" class="btn btn-light" title="Filtreleri temizle"><i class="bi bi-x-lg"></i></a>
+    }
+</form>
+
+<!-- ===== Tablo ===== -->
+<div class="card border-0 shadow-sm rounded-4">
+    <div class="card-body p-0">
+        @if (!Model.Any())
+        {
+            <div class="text-center text-secondary py-5">
+                <i class="bi bi-inbox fs-1 d-block mb-2"></i>
+                @(string.IsNullOrEmpty(search) && string.IsNullOrEmpty(status) ? "Henüz mesaj yok." : "Bu kriterlere uygun mesaj bulunamadı.")
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th class="ps-4">Gönderen</th>
+                            <th>Konu</th>
+                            <th>Tarih</th>
+                            <th>Durum</th>
+                            <th class="text-end pe-4">İşlemler</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr id="row-@item.MessageId" class="@(item.IsRead ? "" : "fw-semibold")">
+                                <td class="ps-4">
+                                    <div>@item.NameSurname</div>
+                                    <div class="small text-secondary fw-normal">@item.Email</div>
+                                </td>
+                                <td>@item.Subject</td>
+                                <td class="text-nowrap small">@item.SendDate.ToString("dd.MM.yyyy HH:mm")</td>
+                                <td>
+                                    <span id="badge-@item.MessageId"
+                                          class="badge rounded-pill @(item.IsRead ? "bg-secondary-subtle text-secondary" : "bg-primary-subtle text-primary")">
+                                        @(item.IsRead ? "Okundu" : "Yeni")
+                                    </span>
+                                </td>
+                                <td class="text-end pe-4 text-nowrap">
+                                    <button type="button" class="btn btn-sm btn-outline-primary"
+                                            data-bs-toggle="modal" data-bs-target="#messageModal"
+                                            data-id="@item.MessageId"
+                                            data-name="@item.NameSurname"
+                                            data-email="@item.Email"
+                                            data-subject="@item.Subject"
+                                            data-date="@item.SendDate.ToString("dd.MM.yyyy HH:mm")"
+                                            data-message="@item.MessageDetail"
+                                            data-read="@(item.IsRead ? "true" : "false")">
+                                        <i class="bi bi-eye"></i> Oku
+                                    </button>
+                                    <a asp-action="DeleteMessage"
+                                       asp-route-id="@item.MessageId"
+                                       class="btn btn-sm btn-outline-danger btn-delete"
+                                       onclick="return confirm('Bu mesajı silmek istediğinize emin misiniz?');"> @* [EKLENDİ] Case 01 silme onay penceresi *@
+                                        <i class="bi bi-trash"></i> Sil
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>
+
+<!-- ===== [CASE 01] Mesaj Detay Modalı (Salt Okunur) ===== -->
+<div class="modal fade" id="messageModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content border-0 rounded-4">
+            <div class="modal-header">
+                <h5 class="modal-title fw-bold" id="mSubject"></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+            </div>
+            <div class="modal-body">
+                <div class="d-flex flex-wrap justify-content-between gap-2 pb-3 mb-3 border-bottom">
+                    <div>
+                        <div class="fw-semibold" id="mName"></div>
+                        <a class="small text-secondary text-decoration-none" id="mEmail"></a>
+                    </div>
+                    <div class="small text-secondary"><i class="bi bi-clock me-1"></i><span id="mDate"></span></div>
+                </div>
+                <div id="mBody" style="white-space: pre-wrap; line-height: 1.7;"></div>
+            </div>
+            <div class="modal-footer">
+                <a id="mUnread" class="btn btn-light me-auto">
+                    <i class="bi bi-envelope me-1"></i> Okunmadı yap
+                </a>
+                <a id="mReply" class="btn btn-primary">
+                    <i class="bi bi-reply me-1"></i> E-posta ile Yanıtla
+                </a>
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Kapat</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const messageModal = document.getElementById('messageModal');
+        const token = document.querySelector('input[name="__RequestVerificationToken"]').value;
+
+        // Modal açılırken: tıklanan butonun bilgileriyle doldur
+        messageModal.addEventListener('show.bs.modal', function (event) {
+            const btn = event.relatedTarget;
+            const d = btn.dataset;
+
+            document.getElementById('mSubject').textContent = d.subject;
+            document.getElementById('mName').textContent = d.name;
+            document.getElementById('mEmail').textContent = d.email;
+            document.getElementById('mEmail').href = 'mailto:' + d.email;
+            document.getElementById('mDate').textContent = d.date;
+            document.getElementById('mBody').textContent = d.message;
+
+            document.getElementById('mReply').href =
+                'mailto:' + d.email + '?subject=' + encodeURIComponent('Re: ' + d.subject);
+            document.getElementById('mUnread').href = '/Admin/Message/MarkAsUnread/' + d.id;
+
+            // Okunmamışsa arka planda "okundu" yap
+            if (d.read === 'false') {
+                fetch('/Admin/Message/MarkAsRead/' + d.id, {
+                    method: 'POST',
+                    headers: { 'RequestVerificationToken': token }
+                }).then(function (response) {
+                    if (response.ok) {
+                        btn.dataset.read = 'true';
+                        document.getElementById('row-' + d.id).classList.remove('fw-semibold');
+
+                        const badge = document.getElementById('badge-' + d.id);
+                        badge.textContent = 'Okundu';
+                        badge.className = 'badge rounded-pill bg-secondary-subtle text-secondary';
+
+                        const counter = document.getElementById('unreadCount');
+                        counter.textContent = Math.max(0, parseInt(counter.textContent) - 1);
+                    }
+                });
+            }
+        });
+
+        // Dashboard'dan ?open=5 ile gelindiyse o mesajı otomatik aç
+        const openId = @Json.Serialize(ViewBag.OpenId);
+        if (openId) {
+            const target = document.querySelector('[data-id="' + openId + '"]');
+            if (target) target.click();
+        }
+    </script>
+}

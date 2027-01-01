@@ -1,0 +1,134 @@
+﻿@model List<MYAcademy_Portfolio.Entities.Skill>
+@{
+    ViewData["Title"] = "Yetenekler";
+    Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
+}
+
+@section Styles {
+    <style>
+        .table-card {
+            background: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-subtle);
+            overflow: hidden;
+        }
+        .table-card-header {
+            padding: 20px 26px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+        .btn-accent {
+            background: var(--primary-accent);
+            border: 1px solid var(--primary-accent);
+            color: #fff;
+            border-radius: 12px;
+            font-weight: 600;
+            padding: 8px 18px;
+        }
+        .btn-accent:hover {
+            background: var(--primary-accent-hover);
+            color: #fff;
+        }
+    </style>
+}
+
+<div class="table-card">
+    <div class="table-card-header">
+        <div>
+            <h5 class="mb-0 fw-bold">Yetenek Grupları</h5>
+            <small class="text-secondary">Toplam @Model.Count yetenek grubu listeleniyor.</small>
+        </div>
+        <a asp-area="Admin" asp-controller="Skill" asp-action="CreateSkill" class="btn btn-accent">
+            <i class="bi bi-plus-lg me-1"></i> Yeni Grup Ekle
+        </a>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show m-3 mb-0" role="alert">
+            <i class="bi bi-check-circle me-1"></i> @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Kapat"></button>
+        </div>
+    }
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th class="ps-4" style="width: 70px;">#</th>
+                    <th>Grup</th>
+                    <th>Yetenekler</th>
+                    <th>Durum</th>
+                    <th class="text-end pe-4" style="width: 220px;">İşlemler</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="5" class="text-center text-secondary py-5">
+                            <i class="bi bi-code-slash fs-1 d-block mb-2"></i>
+                            Henüz yetenek eklenmedi.
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    for (int i = 0; i < Model.Count; i++)
+                    {
+                        var item = Model[i];
+                        var chips = (item.SkillItems ?? "")
+                            .Split(',', StringSplitOptions.RemoveEmptyEntries)
+                            .Select(x => x.Trim())
+                            .ToList();
+
+                        <tr>
+                            <td class="ps-4 fw-semibold">@(i + 1)</td>
+                            <td>
+                                <div class="d-flex align-items-center gap-2">
+                                    <div class="float-icon-box bg-icon-@item.IconColor" style="width:36px;height:36px;font-size:1rem;">
+                                        <i class="bi @item.Icon"></i>
+                                    </div>
+                                    <span class="fw-semibold">@item.Title</span>
+                                </div>
+                            </td>
+                            <td>
+                                @foreach (var chip in chips.Take(4))
+                                {
+                                    <span class="badge bg-light text-dark border fw-normal me-1">@chip</span>
+                                }
+                                @if (chips.Count > 4)
+                                {
+                                    <span class="text-secondary small">+@(chips.Count - 4)</span>
+                                }
+                            </td>
+                            <td>
+                                <a asp-area="Admin" asp-controller="Skill" asp-action="ChangeStatus" asp-route-id="@item.SkillId"
+                                   class="badge rounded-pill text-decoration-none @(item.IsActive ? "bg-success-subtle text-success" : "bg-secondary-subtle text-secondary")"
+                                   title="Durumu değiştirmek için tıklayın">
+                                    @(item.IsActive ? "Aktif" : "Pasif")
+                                </a>
+                            </td>
+                            <td class="text-end pe-4 text-nowrap">
+                                <a asp-area="Admin" asp-controller="Skill" asp-action="UpdateSkill" asp-route-id="@item.SkillId"
+                                   class="btn btn-sm btn-outline-primary rounded-3 me-1">
+                                    <i class="bi bi-pencil"></i> Güncelle
+                                </a>
+                                <a asp-area="Admin" asp-controller="Skill" asp-action="DeleteSkill" asp-route-id="@item.SkillId"
+                                   class="btn btn-sm btn-outline-danger rounded-3 btn-delete"
+                                   onclick="return confirm('Bu yetenek grubunu silmek istediğinize emin misiniz?');">
+                                    <i class="bi bi-trash"></i> Sil
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

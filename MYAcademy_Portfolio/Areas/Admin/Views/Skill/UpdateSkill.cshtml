@@ -1,0 +1,69 @@
+﻿@model MYAcademy_Portfolio.Entities.Skill
+@{
+    ViewData["Title"] = "Yetenek Grubunu Güncelle";
+    Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
+}
+
+<div class="card border-0 shadow-sm rounded-4">
+    <div class="card-body p-4">
+        <form asp-area="Admin" asp-controller="Skill" asp-action="UpdateSkill" method="post">
+            <input type="hidden" asp-for="SkillId" />
+            <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label asp-for="Title" class="form-label fw-semibold small">Grup Adı</label>
+                    <input asp-for="Title" class="form-control" placeholder="Örn: Backend Development" />
+                    <span asp-validation-for="Title" class="text-danger small"></span>
+                </div>
+
+                <div class="col-md-6 d-flex align-items-end">
+                    <div class="form-check form-switch mb-2">
+                        <input asp-for="IsActive" class="form-check-input" />
+                        <label asp-for="IsActive" class="form-check-label">Sitede göster (Aktif)</label>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="Icon" class="form-label fw-semibold small">İkon</label>
+                    <input asp-for="Icon" class="form-control" placeholder="Örn: bi-hdd-network" />
+                    <div class="form-text">
+                        <a href="https://icons.getbootstrap.com" target="_blank" rel="noopener noreferrer">Bootstrap Icons</a> sitesinden seçin, başına <strong>bi-</strong> yazın.
+                    </div>
+                    <span asp-validation-for="Icon" class="text-danger small"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="IconColor" class="form-label fw-semibold small">İkon Rengi</label>
+                    <select asp-for="IconColor" class="form-select">
+                        <option value="purple">Mor</option>
+                        <option value="blue">Mavi</option>
+                        <option value="mint">Yeşil</option>
+                        <option value="peach">Turuncu</option>
+                    </select>
+                    <span asp-validation-for="IconColor" class="text-danger small"></span>
+                </div>
+
+                <div class="col-12">
+                    <label asp-for="Description" class="form-label fw-semibold small">Kısa Açıklama</label>
+                    <input asp-for="Description" class="form-control" placeholder="Örn: Güvenli, modüler ve yüksek performanslı sunucu taraflı mimariler." />
+                    <span asp-validation-for="Description" class="text-danger small"></span>
+                </div>
+
+                <div class="col-12">
+                    <label asp-for="SkillItems" class="form-label fw-semibold small">Yetenekler</label>
+                    <textarea asp-for="SkillItems" class="form-control" rows="3" placeholder="Örn: C#, ASP.NET Core MVC, Entity Framework Core, LINQ"></textarea>
+                    <div class="form-text">Yetenekleri virgülle ayırın. Her biri ana sayfada ayrı bir etiket olarak görünür.</div>
+                    <span asp-validation-for="SkillItems" class="text-danger small"></span>
+                </div>
+            </div>
+
+            <div class="mt-4 d-flex gap-2">
+                <button type="submit" class="btn btn-primary px-4">
+                    <i class="bi bi-check2 me-1"></i> Güncelle
+                </button>
+                <a asp-area="Admin" asp-controller="Skill" asp-action="SkillList" class="btn btn-light">Vazgeç</a>
+            </div>
+        </form>
+    </div>
+</div>

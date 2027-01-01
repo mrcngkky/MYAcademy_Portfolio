@@ -1,0 +1,53 @@
+﻿@model List<MYAcademy_Portfolio.Entities.Skill>
+
+@{
+    var list = Model ?? new List<MYAcademy_Portfolio.Entities.Skill>();
+    // Son satırda kaç kart kaldığını hesapla (3'lü satırlar)
+    int remainder = list.Count % 3;
+    int lastRowStart = list.Count - remainder;
+}
+
+<!-- Technical Skills Section -->
+<section id="skills" style="background-color: var(--bg-secondary);">
+    <div class="container">
+        <div class="text-center mb-5 reveal-on-scroll">
+            <span class="section-eyebrow">TEKNİK YETKİNLİKLER</span>
+            <h2 class="section-title">Yeteneklerim</h2>
+            <p class="section-subtitle">Fikirleri çalışan yazılımlara dönüştürürken kullandığım teknolojiler.</p>
+        </div>
+
+        <div class="row g-4">
+            @for (int i = 0; i < list.Count; i++)
+            {
+                var item = list[i];
+
+                // Kart genişliği: normalde 3'lü, son satırda 2 kart kalırsa 2'li, 1 kalırsa tam genişlik
+                string colClass = "col-lg-4 col-md-6";
+                if (i >= lastRowStart && remainder == 2) { colClass = "col-lg-6 col-md-6"; }
+                if (i >= lastRowStart && remainder == 1) { colClass = "col-lg-12"; }
+
+                var chips = (item.SkillItems ?? "")
+                    .Split(',', StringSplitOptions.RemoveEmptyEntries)
+                    .Select(x => x.Trim());
+
+                <div class="@colClass reveal-on-scroll">
+                    <div class="skill-group-card">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <div class="float-icon-box bg-icon-@item.IconColor">
+                                <i class="bi @item.Icon"></i>
+                            </div>
+                            <h4 class="fs-5 fw-bold mb-0">@item.Title</h4>
+                        </div>
+                        <p class="text-secondary small mb-3">@item.Description</p>
+                        <div class="d-flex flex-wrap">
+                            @foreach (var chip in chips)
+                            {
+                                <span class="skill-chip"><i class="bi bi-check text-success"></i> @chip</span>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>

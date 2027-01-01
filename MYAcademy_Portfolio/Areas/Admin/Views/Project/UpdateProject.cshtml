@@ -1,0 +1,158 @@
+﻿@model MYAcademy_Portfolio.Entities.Project
+@{
+    ViewData["Title"] = "Proje Güncelle";
+    Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
+}
+
+@section Styles {
+    <style>
+        .form-card {
+            background: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-subtle);
+        }
+        .form-card-header {
+            padding: 20px 26px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .form-card-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: var(--pastel-purple);
+            color: var(--primary-accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+        .form-card-body { padding: 26px; }
+        .form-card-footer {
+            padding: 16px 26px;
+            border-top: 1px solid var(--border-color);
+            background: #FAFBFE;
+            border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+        .form-label { font-size: 0.83rem; font-weight: 600; margin-bottom: 6px; }
+        .form-label .req { color: #c0342b; }
+        .form-control, .form-select {
+            border-radius: 10px;
+            border: 1px solid #DCE1ED;
+            padding: 9px 13px;
+            font-size: 0.88rem;
+        }
+        .input-icon-wrap { position: relative; }
+        .input-icon-wrap i {
+            position: absolute;
+            left: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+            pointer-events: none;
+        }
+        .input-icon-wrap .form-control,
+        .input-icon-wrap .form-select { padding-left: 38px; }
+        .btn-accent {
+            background: var(--primary-accent);
+            border: 1px solid var(--primary-accent);
+            color: #fff;
+            border-radius: 12px;
+            font-weight: 600;
+            padding: 9px 20px;
+            box-shadow: 0 4px 12px rgba(130, 118, 217, 0.25);
+        }
+        .btn-accent:hover { background: var(--primary-accent-hover); color: #fff; }
+        .btn-soft {
+            background: #fff;
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            border-radius: 12px;
+            font-weight: 500;
+            padding: 9px 18px;
+        }
+        .btn-soft:hover { background: #F8F9FD; color: var(--primary-accent); }
+    </style>
+}
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="form-card">
+            <form asp-area="Admin" asp-controller="Project" asp-action="UpdateProject" method="post">
+                <input type="hidden" asp-for="ProjectId" />
+
+                <div class="form-card-header">
+                    <div class="form-card-icon"><i class="bi bi-pencil-square"></i></div>
+                    <div>
+                        <h5 class="mb-0 fw-bold">Proje Güncelle</h5>
+                        <small class="text-secondary">Seçili projenin bilgilerini güncelleyebilirsiniz.</small>
+                    </div>
+                </div>
+
+                <div class="form-card-body">
+                    <div class="row g-4">
+                        <div class="col-md-7">
+                            <label asp-for="Title" class="form-label">Proje Başlığı <span class="req">*</span></label>
+                            <div class="input-icon-wrap">
+                                <i class="bi bi-laptop"></i>
+                                <input asp-for="Title" class="form-control" required />
+                            </div>
+                            <span asp-validation-for="Title"></span>
+                        </div>
+
+                        <div class="col-md-5">
+                            <label asp-for="CategoryId" class="form-label">Kategori <span class="req">*</span></label>
+                            <div class="input-icon-wrap">
+                                <i class="bi bi-tag"></i>
+                                <select asp-for="CategoryId" asp-items="ViewBag.Categories" class="form-select" required>
+                                    <option value="">Kategori seçiniz...</option>
+                                </select>
+                            </div>
+                            <span asp-validation-for="CategoryId"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="GithubUrl" class="form-label">GitHub Linki</label>
+                            <div class="input-icon-wrap">
+                                <i class="bi bi-github"></i>
+                                <input asp-for="GithubUrl" type="url" class="form-control" />
+                            </div>
+                            <span asp-validation-for="GithubUrl"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="CoverImageUrl" class="form-label">Kapak Görseli URL</label>
+                            <div class="input-icon-wrap">
+                                <i class="bi bi-image"></i>
+                                <input asp-for="CoverImageUrl" class="form-control" />
+                            </div>
+                            <span asp-validation-for="CoverImageUrl"></span>
+                        </div>
+
+                        <div class="col-12">
+                            <label asp-for="Description" class="form-label">Açıklama <span class="req">*</span></label>
+                            <textarea asp-for="Description" class="form-control" rows="5" required></textarea>
+                            <span asp-validation-for="Description"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-card-footer">
+                    <a asp-area="Admin" asp-controller="Project" asp-action="ProjectList" class="btn btn-soft">
+                        <i class="bi bi-arrow-left me-1"></i> Vazgeç
+                    </a>
+                    <button type="submit" class="btn btn-accent">
+                        <i class="bi bi-check-lg me-1"></i> Güncelle
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,94 @@
+﻿@model List<MYAcademy_Portfolio.Entities.Experience>
+
+@{
+    var activeItems = Model?.Where(x => x.IsActive).ToList() ?? new List<MYAcademy_Portfolio.Entities.Experience>();
+    var index = 0;
+}
+
+@if (activeItems.Any())
+{
+    <section id="experience">
+        <div class="container">
+            <div class="text-center mb-5 reveal-on-scroll">
+                <span class="section-eyebrow">PROFESYONEL YOLCULUK</span>
+                <h2 class="section-title">Deneyimlerim</h2>
+                <p class="section-subtitle">Gerçek dünya problemlerini çözerken edindiğim tecrübeler.</p>
+            </div>
+
+            <div class="timeline-container">
+                @foreach (var item in activeItems)
+                {
+                    var isLeft = index % 2 == 0;
+                    var badgeClass = index % 3 == 0 ? "bg-icon-purple" : (index % 3 == 1 ? "bg-icon-blue" : "bg-icon-peach");
+                    var workBadgeClass = item.WorkType switch
+                    {
+                        "Tam Zamanlı" => "bg-success-subtle text-success border border-success-subtle",
+                        "Yarı Zamanlı" => "bg-primary-subtle text-primary border border-primary-subtle",
+                        _ => "bg-warning-subtle text-warning border border-warning-subtle"
+                    };
+                    var iconClass = index % 3 == 0 ? "bi-building" : (index % 3 == 1 ? "bi-pc-display" : "bi-award");
+                    index++;
+
+                    <div class="timeline-item row align-items-center g-4 reveal-on-scroll">
+                        @if (isLeft)
+                        {
+                            <div class="col-lg-6 timeline-left order-2 order-lg-1">
+                                <div class="timeline-content-card text-start">
+                                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                                        <span class="badge-year @badgeClass d-inline-flex align-items-center gap-1 float-none">
+                                            <i class="bi bi-briefcase"></i> @item.Duration
+                                        </span>
+                                        @if (!string.IsNullOrWhiteSpace(item.WorkType))
+                                        {
+                                            <span class="badge @workBadgeClass rounded-pill px-3 py-1 small">@item.WorkType</span>
+                                        }
+                                    </div>
+                                    <h4 class="fs-5 fw-bold mb-1 text-start">@item.Title</h4>
+                                    <div class="text-primary fw-semibold small mb-3 text-start">@item.CompanyName</div>
+                                    <p class="text-secondary small mb-0 text-start">@item.Description</p>
+                                </div>
+                            </div>
+                            <div class="timeline-marker">
+                                <i class="bi @iconClass"></i>
+                            </div>
+                            <div class="col-lg-6 timeline-right order-1 order-lg-2 d-none d-lg-block">
+                                @if (!string.IsNullOrWhiteSpace(item.SideTitle))
+                                {
+                                    <div class="text-secondary small fst-italic ps-lg-4 text-start">@item.SideTitle</div>
+                                }
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="col-lg-6 timeline-left d-none d-lg-block">
+                                @if (!string.IsNullOrWhiteSpace(item.SideTitle))
+                                {
+                                    <div class="text-secondary small fst-italic pe-lg-4 text-end">@item.SideTitle</div>
+                                }
+                            </div>
+                            <div class="timeline-marker">
+                                <i class="bi @iconClass"></i>
+                            </div>
+                            <div class="col-lg-6 timeline-right">
+                                <div class="timeline-content-card text-start">
+                                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                                        <span class="badge-year @badgeClass d-inline-flex align-items-center gap-1 float-none">
+                                            <i class="bi bi-briefcase"></i> @item.Duration
+                                        </span>
+                                        @if (!string.IsNullOrWhiteSpace(item.WorkType))
+                                        {
+                                            <span class="badge @workBadgeClass rounded-pill px-3 py-1 small">@item.WorkType</span>
+                                        }
+                                    </div>
+                                    <h4 class="fs-5 fw-bold mb-1 text-start">@item.Title</h4>
+                                    <div class="text-primary fw-semibold small mb-3 text-start">@item.CompanyName</div>
+                                    <p class="text-secondary small mb-0 text-start">@item.Description</p>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+}
