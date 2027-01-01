@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk.Web">
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
 
   <PropertyGroup>
     <TargetFramework>net9.0</TargetFramework>
@@ -19,6 +19,30 @@
     <None Remove="Areas\Admin\Data\**" />
     <None Remove="ViewComponents\AdminViewComponents\**" />
     <None Remove="ViewComponents\StatisticsViewComponents\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="screenshots\Admin_Dashboard_1.png" />
+    <Content Include="screenshots\Admin_Dashboard_2.png" />
+    <Content Include="screenshots\Admin_Deneyimler.png" />
+    <Content Include="screenshots\Admin_Egitim.png" />
+    <Content Include="screenshots\Admin_Hakkimda.png" />
+    <Content Include="screenshots\Admin_Mesajlar.png" />
+    <Content Include="screenshots\Admin_Mesajlar_Oku.png" />
+    <Content Include="screenshots\Admin_Projeler.png" />
+    <Content Include="screenshots\Admin_YeniDeneyimler.png" />
+    <Content Include="screenshots\Admin_YeniEgitim.png" />
+    <Content Include="screenshots\Admin_YeniProjeler.png" />
+    <Content Include="screenshots\Admin_YeniYetenekler.png" />
+    <Content Include="screenshots\Admin_Yetenekler.png" />
+    <Content Include="screenshots\Anasayfa.png" />
+    <Content Include="screenshots\Deneyimlerim.png" />
+    <Content Include="screenshots\Egitim_Hayatim.png" />
+    <Content Include="screenshots\Hakkimda.png" />
+    <Content Include="screenshots\Projelerim.png" />
+    <Content Include="screenshots\Projelerim_2.png" />
+    <Content Include="screenshots\Yeteneklerim.png" />
+    <Content Include="screenshots\İletisim.png" />
   </ItemGroup>
 
   <ItemGroup>
