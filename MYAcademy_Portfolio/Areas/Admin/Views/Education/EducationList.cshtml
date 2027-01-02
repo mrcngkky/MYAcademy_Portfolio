@@ -62,7 +62,7 @@
                 @if (Model.Count == 0)
                 {
                     <tr>
-                        @* GÜNCELLENDİ: Yeni sütun eklendiği için colspan 5 -> 6 yapıldı *@
+                        
                         <td colspan="6" class="text-center text-secondary py-5">
                             Henüz eğitim kaydı eklenmemiş.
                         </td>
@@ -89,7 +89,7 @@
                                     @item.Description
                                 </small>
                             </td>
-                            @* EKLENDİ: Satıra tıklanabilir Aktif/Pasif rozeti *@
+                           
                             <td>
                                 <a asp-area="Admin" asp-controller="Education" asp-action="ChangeStatus" asp-route-id="@item.EducationId"
                                    class="badge rounded-pill text-decoration-none @(item.IsActive ? "bg-success-subtle text-success" : "bg-secondary-subtle text-secondary")">

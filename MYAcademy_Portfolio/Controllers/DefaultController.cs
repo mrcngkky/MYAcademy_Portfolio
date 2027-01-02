@@ -1,16 +1,16 @@
-﻿using System.IO; // [EKLENDİ] Path ve File işlemleri için
-using System.Linq; // [EKLENDİ] ModelState hata birleştirme için
+﻿using System.IO; 
+using System.Linq; 
 using Microsoft.AspNetCore.Mvc;
-using MYAcademy_Portfolio.Context; // [EKLENDİ]
-using MYAcademy_Portfolio.Entities; // [EKLENDİ]
+using MYAcademy_Portfolio.Context;
+using MYAcademy_Portfolio.Entities; 
 
 namespace MYAcademy_Portfolio.Controllers
 {
     public class DefaultController : Controller
     {
-        private readonly PortfolioContext _context; // [EKLENDİ]
+        private readonly PortfolioContext _context;
 
-        public DefaultController(PortfolioContext context) // [EKLENDİ]
+        public DefaultController(PortfolioContext context) 
         {
             _context = context;
         }
@@ -20,7 +20,7 @@ namespace MYAcademy_Portfolio.Controllers
             return View();
         }
 
-        [HttpGet] // [EKLENDİ] 04 | CV İndir aksiyonu
+        [HttpGet] 
         public IActionResult DownloadCv()
         {
             var filePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "cv", "Omer-Can-Gokkaya-CV.pdf");
@@ -33,8 +33,8 @@ namespace MYAcademy_Portfolio.Controllers
         }
 
         [HttpPost]
-        [ValidateAntiForgeryToken] // [CASE DIŞI / KONTROL] Formda @Html.AntiForgeryToken() yoksa 400 döner; istersen kaldırabiliriz
-        public IActionResult SendMessage(Message message) // [EKLENDİ] Case 01 vitrin iletişim kaydı
+        [ValidateAntiForgeryToken] 
+        public IActionResult SendMessage(Message message) 
         {
             if (!ModelState.IsValid)
             {

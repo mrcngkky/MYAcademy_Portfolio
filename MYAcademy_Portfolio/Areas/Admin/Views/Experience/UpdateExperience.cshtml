@@ -4,7 +4,6 @@
     Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
 
     var workTypes = new List<string> { "Tam Zamanlı", "Yarı Zamanlı", "Staj", "Freelance", "Uzaktan", "Hibrit" };
-    // Kayıtlı değer listede yoksa kaybolmasın diye ekle
     if (!string.IsNullOrWhiteSpace(Model?.WorkType) && !workTypes.Contains(Model.WorkType))
     {
         workTypes.Insert(0, Model.WorkType);

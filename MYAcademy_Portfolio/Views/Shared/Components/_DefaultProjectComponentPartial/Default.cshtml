@@ -1,7 +1,7 @@
 ﻿@model List<MYAcademy_Portfolio.Entities.Project>
 
 @{
-    // [EKLENDİ] Model null gelirse patlamaması ve CategoryName üzerinden dinamik filtre butonları üretmek için
+    
     var categories = (Model ?? new List<MYAcademy_Portfolio.Entities.Project>())
         .Where(x => x.Category != null && !string.IsNullOrWhiteSpace(x.Category.CategoryName))
         .GroupBy(x => x.CategoryId)
@@ -21,7 +21,7 @@
         <!-- Category Filter Buttons -->
         <div class="d-flex justify-content-center flex-wrap gap-2 mb-5 reveal-on-scroll" id="projectFilterGroup">
             <button type="button" class="filter-btn active" data-filter="all">Tümü</button>
-            @* [EKLENDİ] Sabit kategori butonları yerine DB'deki kategorilere göre cat-{Id} filtreleri *@
+            
             @foreach (var cat in categories)
             {
                 <button type="button" class="filter-btn" data-filter="cat-@cat.Id">@cat.Name</button>
@@ -30,21 +30,21 @@
 
         <!-- Project Cards Grid -->
         <div class="row g-4" id="projectGrid">
-            @* [EKLENDİ] Model null kontrolü eklendi *@
+            
             @foreach (var item in Model ?? new List<MYAcademy_Portfolio.Entities.Project>())
             {
-                // [EKLENDİ] Kapak görseli var mı kontrolü
+                
                 var hasImage = !string.IsNullOrWhiteSpace(item.CoverImageUrl);
 
-                @* [GÜNCELLENDİ] Sabit "web-app" yerine kategori ID'sine bağlı data-category *@
+               
                 <div class="col-lg-4 col-md-6 project-item" data-category="cat-@item.CategoryId">
                     <div class="project-card reveal-on-scroll">
 
                         <!-- Project Image -->
-                        @* [GÜNCELLENDİ] Fallback kutusunu ortalamak ve kırık görseli gizlemek için flex/position düzeni *@
+                        
                         <div class="project-thumb"
                              style="width:100%; aspect-ratio:16/9; overflow:hidden; position:relative; display:flex; align-items:center; justify-content:center; background:var(--bg-secondary);">
-                            @* [EKLENDİ] CoverImageUrl boşsa veya yüklenemezse gösterilen baş harf alanı *@
+                            
                             <div class="project-initials-fallback"
                                  data-fallback
                                  style="display:@(hasImage ? "none" : "flex"); width:100%; height:100%; align-items:center; justify-content:center; font-size:2rem; font-weight:700; letter-spacing:1px;">
@@ -53,7 +53,7 @@
 
                             @if (hasImage)
                             {
-                                @* [GÜNCELLENDİ] Hata durumunda kırık ikon yerine data-fallback div'ini açan onerror *@
+                                
                                 <img src="@item.CoverImageUrl"
                                      alt="@item.Title"
                                      onerror="this.style.display='none'; var fb = this.parentElement.querySelector('[data-fallback]'); if (fb) fb.style.display='flex';"
@@ -63,7 +63,7 @@
 
                         <!-- Project Content -->
                         <div class="project-body">
-                            @* [GÜNCELLENDİ] Category null gelirse NullReferenceException önleyen fallback *@
+                            
                             <span class="project-category-badge">@(item.Category?.CategoryName ?? "Genel")</span>
 
                             <h3 class="project-title">@item.Title</h3>
@@ -101,7 +101,7 @@
     </div>
 </section>
 
-@* [EKLENDİ] Proje başlığından baş harf üreten yardımcı metot *@
+
 @functions {
     private string GetInitials(string? title)
     {

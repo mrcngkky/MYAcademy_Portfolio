@@ -1,16 +1,16 @@
 ﻿@model List<MYAcademy_Portfolio.Entities.Message>
 @{
-    ViewData["Title"] = "Mesajlar"; // [GÜNCELLENDİ] Referans ekran başlığıyla eşleştirildi
+    ViewData["Title"] = "Mesajlar"; 
     Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
 
-    string? search = ViewBag.Search; // [EKLENDİ]
-    string? status = ViewBag.Status; // [EKLENDİ]
-    string sort = ViewBag.Sort ?? "newest"; // [EKLENDİ]
-    int totalCount = (int)(ViewBag.TotalCount ?? Model.Count); // [EKLENDİ]
-    int unreadCount = (int)(ViewBag.UnreadCount ?? 0); // [EKLENDİ]
+    string? search = ViewBag.Search; 
+    string? status = ViewBag.Status; 
+    string sort = ViewBag.Sort ?? "newest"; 
+    int totalCount = (int)(ViewBag.TotalCount ?? Model.Count); 
+    int unreadCount = (int)(ViewBag.UnreadCount ?? 0); 
 }
 
-@Html.AntiForgeryToken() <!-- [CASE 01] AJAX MarkAsRead isteği için token -->
+@Html.AntiForgeryToken() 
 
 <!-- ===== Sayaçlar ===== -->
 <div class="row g-3 mb-3">
@@ -119,7 +119,7 @@
                                     <a asp-action="DeleteMessage"
                                        asp-route-id="@item.MessageId"
                                        class="btn btn-sm btn-outline-danger btn-delete"
-                                       onclick="return confirm('Bu mesajı silmek istediğinize emin misiniz?');"> @* [EKLENDİ] Case 01 silme onay penceresi *@
+                                       onclick="return confirm('Bu mesajı silmek istediğinize emin misiniz?');"> 
                                         <i class="bi bi-trash"></i> Sil
                                     </a>
                                 </td>

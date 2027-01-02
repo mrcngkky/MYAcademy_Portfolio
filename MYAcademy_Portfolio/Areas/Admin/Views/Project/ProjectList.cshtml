@@ -95,11 +95,11 @@
                 }
                 else
                 {
-                    @* EKLENDİ: Sıralı numara sayacı *@
+                    
                     int rowNo = 1;
                     foreach (var item in Model)
                     {
-                        @* EKLENDİ: Baş harf hesaplama *@
+                        
                         var initials = string.Concat(
                             (item.Title ?? "PR")
                                 .Split(' ', StringSplitOptions.RemoveEmptyEntries)
@@ -108,10 +108,10 @@
                         );
 
                         <tr>
-                            @* DEĞİŞTİRİLDİ: @item.ProjectId yerine @(rowNo++) *@
+                           
                             <td class="ps-4 fw-semibold">@(rowNo++)</td>
                             <td>
-                                @* DEĞİŞTİRİLDİ: Kırık görsel/boş URL için baş harf fallback *@
+                                
                                 @if (!string.IsNullOrWhiteSpace(item.CoverImageUrl))
                                 {
                                     <img src="@item.CoverImageUrl" alt="@item.Title" class="project-thumb"
